@@ -34,7 +34,6 @@ test.describe("LAB 5.2 - Alerts, Confirm & Prompt", () => {
   }) => {
     await test.step("Pause inside dialog callback (visual demo only; run with --headed)", async () => {
       const message = await alertsPage.triggerAndAcceptAlert(async () => {
-        // Deliberate visual inspection delay inside handler (never used for synchronization).
         await new Promise((resolve) => setTimeout(resolve, 3_000));
       });
       expect(message).toBe("You clicked a button");

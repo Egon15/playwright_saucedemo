@@ -24,16 +24,26 @@ export class AlertsPage extends BasePage {
   async triggerAndAcceptAlert(
     onBeforeAccept?: (dialog: Dialog) => Promise<void>,
   ): Promise<string> {
-    let dialogMessage = "";
-    this.page.once("dialog", async (dialog) => {
-      dialogMessage = dialog.message();
-      if (onBeforeAccept) {
-        await onBeforeAccept(dialog);
-      }
-      await dialog.accept();
+    const dialogHandled = new Promise<string>((resolve, reject) => {
+      this.page.once("dialog", async (dialog) => {
+        try {
+          const message = dialog.message();
+          if (onBeforeAccept) {
+            await onBeforeAccept(dialog);
+          }
+          await dialog.accept();
+          resolve(message);
+        } catch (error) {
+          reject(error);
+        }
+      });
     });
 
-    await this.alertButton.click();
+    const [dialogMessage] = await Promise.all([
+      dialogHandled,
+      this.alertButton.click(),
+    ]);
+
     return dialogMessage;
   }
 
