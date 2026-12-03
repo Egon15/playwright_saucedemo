@@ -7,6 +7,7 @@ export class ExpandTestingUploadPage extends BasePage {
   readonly fileInput: Locator;
   readonly uploadButton: Locator;
   readonly uploadedHeading: Locator;
+  readonly uploadedFilesAlert: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -15,6 +16,7 @@ export class ExpandTestingUploadPage extends BasePage {
     this.uploadedHeading = page.getByRole("heading", {
       name: "File Uploaded!",
     });
+    this.uploadedFilesAlert = page.getByRole("alert");
   }
 
   async open(): Promise<void> {
@@ -23,13 +25,15 @@ export class ExpandTestingUploadPage extends BasePage {
 
   async uploadBuffer(
     fileName: string,
-    content: string,
+    content: string | Buffer,
     mimeType = "text/plain",
   ): Promise<void> {
     await this.fileInput.setInputFiles({
       name: fileName,
       mimeType,
-      buffer: new TextEncoder().encode(content) as never,
+      buffer: Buffer.isBuffer(content)
+        ? content
+        : Buffer.from(content, "utf-8"),
     });
     await this.uploadButton.click();
   }

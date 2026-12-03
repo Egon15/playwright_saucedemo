@@ -1,10 +1,11 @@
+import { randomUUID } from "node:crypto";
 import { expect, test } from "../../fixtures/lab-04/lab-04.fixtures";
 
 test.describe("LAB 4.1 - Register a new user", () => {
   test("registers a unique user and verifies confirmation + welcome line", async ({
     paraBankRegisterPage,
-  }) => {
-    const uniqueUsername = `trainee_${Date.now()}`;
+  }, testInfo) => {
+    const uniqueUsername = `trainee_${testInfo.parallelIndex}_${randomUUID().slice(0, 8)}`;
 
     await test.step("Navigate to ParaBank registration page", async () => {
       await paraBankRegisterPage.open();

@@ -46,9 +46,9 @@ test.describe("LAB 4.3 - Native dropdown + file upload", () => {
 
     await test.step("Assert uploaded confirmation and filename appear", async () => {
       await expect(expandTestingUploadPage.uploadedHeading).toBeVisible();
-      await expect(
-        expandTestingUploadPage.uploadedFileText(fileName),
-      ).toBeVisible();
+      await expect(expandTestingUploadPage.uploadedFilesAlert).toContainText(
+        fileName,
+      );
     });
   });
 
